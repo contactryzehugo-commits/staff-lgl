@@ -4,7 +4,7 @@ Panel de staff del departamento de Legales de REAL RP.
 
 ## Acceso
 
-- **Usuario fijo (no se puede modificar ni eliminar):** `AdminRea`
+- **Usuario fijo (no se puede modificar ni eliminar):** `AdminReal`
 - **Contraseña:** `RealTop1`
 - **Rol:** Administrador (acceso total)
 
