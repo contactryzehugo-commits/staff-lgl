@@ -1,28 +1,22 @@
-# STAFF LGL · REAL RP - Legales
+# STAFF LGL — Panel Equipo Legalteam
 
-Panel de staff del departamento de Legales de REAL RP.
+Panel de staff (REAL RP · Legales) desplegado en Vercel.
 
-## Acceso
+## Archivos
 
-- **Usuario fijo (no se puede modificar ni eliminar):** `AdminReal`
-- **Contraseña:** `RealTop1`
-- **Rol:** Administrador (acceso total)
+- `index.html` — login + shell de la app (sin botón Registrarme)
+- `app.js` — frontend (Directiva en el organigrama)
+- `style.css` — estilos
+- `api/index.js` — API serverless (Neon + auth)
+- `package.json` / `vercel.json` — config de deploy
 
-## Despliegue
+## Variables de entorno (Vercel)
 
-Este proyecto es una SPA estática. Puedes desplegarla en Vercel:
+- `DATABASE_URL` — Neon Postgres
+- `SECRET` — firma de tokens
+- `VIEW_PASS` — contraseña usuario fijo `LegalTeam` (rol ver)
+- `ADMIN_PASS` — contraseña usuario fijo `AdminReal` (rol admin). Recomendado: `RealTop1`
 
-1. Importa este repositorio en [vercel.com](https://vercel.com)
-2. Framework Preset: Other
-3. Build Command: (dejar vacío)
-4. Output Directory: `.`
-5. Deploy
+## Deploy
 
-## Funcionalidades
-
-- Login con roles (Admin / Vista)
-- Panel de inicio con estadísticas
-- Eventos (crear, filtrar)
-- Organigrama editable
-- Gestión de usuarios (solo Admin)
-- Usuario del sistema protegido
+Conectado a Vercel: cada push a `main` despliega producción.
