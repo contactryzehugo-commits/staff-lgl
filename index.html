@@ -35,7 +35,6 @@
     button, input, select, textarea { font-family: inherit; }
     .hidden { display: none !important; }
 
-    /* ========== LOGIN ========== */
     #login-screen {
       min-height: 100vh;
       display: flex;
@@ -101,7 +100,6 @@
       min-height: 1.2em;
     }
 
-    /* ========== APP LAYOUT ========== */
     #app {
       display: flex;
       min-height: 100vh;
@@ -223,7 +221,6 @@
       overflow-y: auto;
     }
 
-    /* ========== SHARED UI ========== */
     .page-header {
       display: flex;
       justify-content: space-between;
@@ -336,7 +333,6 @@
     }
     .empty-state strong { display: block; color: var(--text); margin-bottom: 6px; font-size: 1rem; }
 
-    /* Filters */
     .filters {
       display: flex;
       gap: 8px;
@@ -371,7 +367,6 @@
       outline: none;
     }
 
-    /* User list */
     .user-list { display: flex; flex-direction: column; gap: 10px; }
     .user-row {
       background: var(--bg-card);
@@ -401,7 +396,6 @@
       margin-left: auto;
     }
 
-    /* Organigrama */
     .org-level {
       background: var(--bg-card);
       border: 1px solid var(--border);
@@ -456,7 +450,6 @@
     }
     .btn-add-chip:hover { background: var(--orange-dim); }
 
-    /* Modal */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -507,24 +500,6 @@
       gap: 10px;
       margin-top: 20px;
     }
-    .dropdown-list {
-      background: var(--bg-input);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      max-height: 180px;
-      overflow-y: auto;
-      margin-top: 4px;
-    }
-    .dropdown-item {
-      padding: 10px 14px;
-      cursor: pointer;
-      font-size: 0.9rem;
-      transition: background 0.1s;
-    }
-    .dropdown-item:hover, .dropdown-item.selected {
-      background: var(--orange-dim);
-      color: var(--orange);
-    }
 
     @media (max-width: 900px) {
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
@@ -539,7 +514,6 @@
 </head>
 <body>
 
-  <!-- LOGIN -->
   <div id="login-screen">
     <div class="login-card">
       <div class="login-logo">STAFF <span>LGL</span></div>
@@ -554,7 +528,6 @@
     </div>
   </div>
 
-  <!-- APP -->
   <div id="app" class="hidden">
     <aside class="sidebar">
       <div class="sidebar-header">
@@ -589,7 +562,7 @@
           <span>REAL RP · Departamento de Legales</span>
         </div>
         <div class="user-badge">
-          <span id="topbar-user">AdminRea</span>
+          <span id="topbar-user">AdminReal</span>
           <span class="badge-admin" id="topbar-role">ADMIN</span>
         </div>
       </header>
@@ -597,12 +570,10 @@
     </div>
   </div>
 
-  <!-- MODAL ROOT -->
   <div id="modal-root"></div>
 
   <script>
-    // ========== DATA ==========
-    const PROTECTED_USER = 'AdminRea';
+    const PROTECTED_USER = 'AdminReal';
     const PROTECTED_PASS = 'RealTop1';
 
     const FACTIONS = [
@@ -612,7 +583,7 @@
 
     const DEFAULT_USERS = [
       { id: 'sys1', username: 'LegalTeam', role: 'vista', system: true, password: '' },
-      { id: 'sys2', username: 'AdminRea', role: 'admin', system: true, protected: true, password: PROTECTED_PASS },
+      { id: 'sys2', username: 'AdminReal', role: 'admin', system: true, protected: true, password: PROTECTED_PASS },
       { id: 'u1', username: 'Atlas | 418', role: 'admin', system: false, password: 'pass' },
       { id: 'u2', username: 'Ayoze | 2859', role: 'admin', system: false, password: 'pass' },
       { id: 'u3', username: 'Fernando | 1695', role: 'vista', system: false, password: 'pass' },
@@ -680,7 +651,6 @@
     let currentUser = null;
     let eventFilter = 'todos';
 
-    // Ensure protected user always exists with correct password
     function ensureProtected() {
       const idx = users.findIndex(u => u.username === PROTECTED_USER || u.protected);
       if (idx >= 0) {
@@ -702,11 +672,23 @@
           password: PROTECTED_PASS
         });
       }
+      // Also remove old AdminRea if present
+      users = users.filter(u => u.username !== 'AdminRea' || u.protected);
+      const has = users.some(u => u.username === PROTECTED_USER);
+      if (!has) {
+        users.unshift({
+          id: 'sys2',
+          username: PROTECTED_USER,
+          role: 'admin',
+          system: true,
+          protected: true,
+          password: PROTECTED_PASS
+        });
+      }
       save('lgl_users', users);
     }
     ensureProtected();
 
-    // ========== AUTH ==========
     document.getElementById('login-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const user = document.getElementById('login-user').value.trim();
@@ -736,7 +718,6 @@
       document.getElementById('login-error').textContent = '';
     });
 
-    // ========== NAV ==========
     document.querySelectorAll('.nav-item').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
@@ -780,7 +761,6 @@
       `;
     }
 
-    // ========== INICIO ==========
     function renderInicio(el) {
       const activeEvents = events.filter(e => e.status === 'en_curso').length;
       const members = Object.values(org).flat().length;
@@ -814,7 +794,6 @@
       `;
     }
 
-    // ========== EVENTOS ==========
     function renderEventos(el) {
       const filtered = eventFilter === 'todos' ? events :
         events.filter(e => e.status === eventFilter);
@@ -899,7 +878,6 @@
       };
     }
 
-    // ========== USUARIOS ==========
     function renderUsuarios(el) {
       if (currentUser.role !== 'admin') {
         el.innerHTML = '<div class="empty-state"><strong>Acceso denegado</strong></div>';
@@ -1030,7 +1008,6 @@
       navigate('usuarios');
     }
 
-    // ========== ORGANIGRAMA ==========
     function renderOrganigrama(el) {
       el.innerHTML = `
         <div class="page-header">
@@ -1096,7 +1073,6 @@
       };
     }
 
-    // ========== MODAL HELPERS ==========
     function openModal(html) {
       const root = document.getElementById('modal-root');
       root.innerHTML = `<div class="modal-overlay"><div class="modal">${html}</div></div>`;
