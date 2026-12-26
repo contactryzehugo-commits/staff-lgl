@@ -138,7 +138,7 @@
       font-size: 0.65rem;
       font-weight: 600;
       letter-spacing: 0.08em;
-      color: var(--text-muted);
+      color: var(--orange);
       text-transform: uppercase;
     }
     .nav-item {
@@ -171,11 +171,11 @@
     }
     .btn-logout {
       width: 100%;
-      background: var(--bg-input);
+      background: #1a1a22;
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 10px;
-      border-radius: var(--radius-sm);
+      padding: 12px;
+      border-radius: 10px;
       cursor: pointer;
       font-size: 0.85rem;
       transition: all 0.15s;
@@ -652,6 +652,7 @@
     let eventFilter = 'todos';
 
     function ensureProtected() {
+      users = users.filter(u => u.username !== 'AdminRea');
       const idx = users.findIndex(u => u.username === PROTECTED_USER || u.protected);
       if (idx >= 0) {
         users[idx] = {
@@ -663,19 +664,6 @@
           protected: true
         };
       } else {
-        users.unshift({
-          id: 'sys2',
-          username: PROTECTED_USER,
-          role: 'admin',
-          system: true,
-          protected: true,
-          password: PROTECTED_PASS
-        });
-      }
-      // Also remove old AdminRea if present
-      users = users.filter(u => u.username !== 'AdminRea' || u.protected);
-      const has = users.some(u => u.username === PROTECTED_USER);
-      if (!has) {
         users.unshift({
           id: 'sys2',
           username: PROTECTED_USER,
